@@ -1,45 +1,149 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# API RESTful CRUD con Node.js, Express y MySQL
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+Proyecto CRUD básico desarrollado con **Node.js**, **Express**, **MySQL**, **HTML**, **Bootstrap** y **JavaScript Fetch API**.
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+La aplicación permite gestionar artículos desde una interfaz web sencilla, realizando operaciones de creación, lectura, actualización y eliminación de datos.
 
----
+## Vista previa
 
-## Edit a file
+![Vista previa del CRUD](assets/crud-preview.png)
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+## Tecnologías utilizadas
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+* Node.js
+* Express
+* MySQL
+* JavaScript
+* Fetch API
+* HTML5
+* Bootstrap 5
+* AlertifyJS
 
----
+## Funcionalidades
 
-## Create a file
+* Mostrar artículos almacenados en una base de datos MySQL.
+* Crear nuevos artículos desde un formulario.
+* Editar artículos existentes mediante un modal.
+* Eliminar artículos con confirmación.
+* Conectar el frontend con una API REST usando `fetch`.
+* Actualizar la tabla tras realizar cambios en la base de datos.
 
-Next, you’ll add a new file to this repository.
+## Campos del artículo
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
+Cada artículo contiene los siguientes datos:
 
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+```text
+ID
+Descripción
+Precio
+Stock
+```
 
----
+## Endpoints principales
 
-## Clone a repository
+```text
+GET     /api/articulos
+GET     /api/articulos/:id
+POST    /api/articulos
+PUT     /api/articulos/:id
+DELETE  /api/articulos/:id
+```
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
+## Estructura del proyecto
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+```text
+API_Restful_Node_Js_Express/
+│
+├── assets/
+│   └── crud-preview.png
+│
+├── app.js
+├── index.html
+├── code.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+## Instalación
+
+Clona el repositorio:
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+```
+
+Entra en la carpeta del proyecto:
+
+```bash
+cd API_Restful_Node_Js_Express
+```
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+## Ejecución
+
+Inicia el servidor:
+
+```bash
+node app
+```
+
+El servidor se ejecutará en:
+
+```text
+http://localhost:3000
+```
+
+La API de artículos estará disponible en:
+
+```text
+http://localhost:3000/api/articulos
+```
+
+## Base de datos
+
+El proyecto necesita una base de datos MySQL con una tabla llamada `articulos`.
+
+Ejemplo de estructura:
+
+```sql
+CREATE TABLE articulos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    descripcion VARCHAR(255) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL
+);
+```
+
+## Notas de desarrollo
+
+Durante el desarrollo se trabajaron operaciones CRUD completas conectando frontend y backend.
+
+Algunos puntos importantes del proyecto:
+
+* El frontend usa `fetch` para comunicarse con la API.
+* El modal de Bootstrap se reutiliza para crear y editar artículos.
+* El campo `precio` se maneja como valor numérico.
+* Las operaciones `PUT` y `DELETE` usan el `id` del artículo seleccionado.
+* Después de crear, editar o eliminar, la página se recarga para mostrar los datos actualizados.
+
+## Estado del proyecto
+
+Proyecto funcional usado como práctica de desarrollo backend y frontend para reforzar:
+
+* APIs REST propia.
+* Rutas con Express.
+* Conexión con MySQL.
+* Manipulación del DOM.
+* Peticiones HTTP con JavaScript.
+* Uso básico de Bootstrap en interfaces CRUD.
+
+## Autor
+
+Javi Sánchez
