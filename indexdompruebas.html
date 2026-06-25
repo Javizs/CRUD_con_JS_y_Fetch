@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .Clase1{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            margin-bottom: 10px;
+            margin-top: 10px;
+    
+        }
+    </style>
+</head>
+<body>
+    <button id ="btnPrueba">prueba</button>
+    <input id="input1" type="text" value="50">
+    <div class="Clase1">Caja 1</div>
+    <div class="Clase1">Caja 2</div>
+
+    <script>
+        //getElementById
+    let tag = document.getElementById('btnPrueba'); console.log(tag.innerHTML);
+    let input1 = document.getElementById("input1")
+    console.log(input1.value); 
+    //getElementsByClassName
+    let clas1 = document.getElementsByClassName('Clase1');
+    console.log(clas1);
+    clas1[0].style.backgroundColor = "lightblue";
+
+    //querySelector
+    console.log(document.querySelector("input"));
+
+    //addEventListener
+    btnPrueba.addEventListener("click", function(){
+        alert("Boton aplastado");
+        console.log("click");
+    });
+    btnPrueba.addEventListener("mouseover", (e) => {
+        alert("ehhhhh psst presiona ;)");
+    });
+    </script>
+</body>
+</html>
